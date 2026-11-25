@@ -1,0 +1,12 @@
+import sys
+import os
+
+# Change USERNAME to your PythonAnywhere username
+project_home = '/home/USERNAME/mentora_flask'
+if project_home not in sys.path:
+    sys.path.insert(0, project_home)
+
+# Set your real key ONLY on the server, never commit it
+os.environ['OPENAI_API_KEY'] = 'PUT-YOUR-KEY-HERE'
+
+from app import app as application
