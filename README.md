@@ -106,11 +106,30 @@ docs/
 
 ## Run locally
 
+Requires Python 3.9+ and your own OpenAI API key (the service calls `gpt-4o-mini`).
+
 ```bash
+git clone https://github.com/osamaemad365/Mentora-ai-service.git
+cd Mentora-ai-service
 pip install -r requirements.txt
-export OPENAI_API_KEY="your-key"        # Windows (cmd): set OPENAI_API_KEY=your-key
+```
+
+Set your key, then start the server:
+
+```bash
+# macOS / Linux
+export OPENAI_API_KEY="your-key"
+
+# Windows (cmd)
+set OPENAI_API_KEY=your-key
+
+# Windows (PowerShell)
+$env:OPENAI_API_KEY="your-key"
+
 python app.py
 ```
+
+Then open `http://127.0.0.1:5000/` for the health check, and try an analysis:
 
 ```bash
 curl -X POST http://127.0.0.1:5000/analyze \
@@ -118,6 +137,8 @@ curl -X POST http://127.0.0.1:5000/analyze \
   -d '{"journal_text": "I feel so anxious today, I cannot stop worrying about everything",
        "current_scores": {"ANX":0,"DEP":0,"STR":0,"SLP":0,"SOC":0,"CDT":0,"SAFE":0,"ENG":0}}'
 ```
+
+On Windows cmd, put the `curl` command on one line, or use Postman.
 
 See [`docs/API.md`](docs/API.md) for all request and response formats and [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for deployment.
 
